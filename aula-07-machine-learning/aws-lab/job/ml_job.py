@@ -2,7 +2,7 @@
 
 Este modulo roda como um Glue Job (`glueetl`) na AWS, mas tambem precisa ser
 IMPORTAVEL e COMPILAVEL em ambiente local (sem o SDK do Glue), para que o aluno
-teste as funcoes TODO antes de subir para a nuvem (Req 8.5).
+teste as funcoes do aluno antes de subir para a nuvem (Req 8.5).
 
 Fluxo do `main()` (Req 9.1-9.3):
   1. Le o CSV de churn do S3 (`--INPUT`) e renomeia a coluna `churn` -> `label`.
@@ -14,8 +14,7 @@ Fluxo do `main()` (Req 9.1-9.3):
   7. Grava `output/metrics` e `output/predictions` no S3 (`--OUTPUT`).
 
 As tres funcoes `build_feature_vector`, `train_classifier` e `evaluate_accuracy`
-sao implementadas pelo aluno (tarefa 3.2) — aqui ficam apenas como placeholders
-que levantam `NotImplementedError`.
+sao as partes implementadas pelo aluno (Passo 3 do README).
 """
 
 import sys
@@ -31,7 +30,7 @@ from pyspark.ml.evaluation import (
 
 # O SDK do AWS Glue so existe no ambiente gerenciado da AWS. Importamos dentro
 # de try/except para que o modulo continue importavel/compilavel localmente
-# (sem o SDK do Glue), permitindo testar as funcoes TODO antes de subir (Req 8.5).
+# (sem o SDK do Glue), permitindo testar as funcoes do aluno antes de subir (Req 8.5).
 try:
     from awsglue.utils import getResolvedOptions
     from awsglue.context import GlueContext
@@ -46,14 +45,12 @@ FEATURES = ["meses_ativo", "gasto_mensal", "chamados_suporte", "atraso_pagamento
 
 
 # ---------------------------------------------------------------------------
-# Funcoes do aluno (TODO) — placeholders temporarios.
-# A tarefa 3.2 refina estas tres funcoes com as docstrings/mensagens exatas.
-# O `main()` abaixo ja as CHAMA; por isso elas precisam existir para o modulo
-# compilar nesta etapa.
+# Funcoes do aluno (Passo 3 do README) — implementadas.
+# O `main()` abaixo as chama na ordem: features -> treino -> avaliacao.
 # ---------------------------------------------------------------------------
 def build_feature_vector(df):
     """
-    TODO 1:
+    Tarefa 1:
     O MLlib exige que as features de entrada de um modelo estejam
     reunidas em UMA UNICA coluna do tipo vetor, chamada por convencao de
     "features". Use `VectorAssembler` para transformar as colunas
@@ -62,31 +59,38 @@ def build_feature_vector(df):
     retorne o DataFrame resultante (com todas as colunas originais + a
     nova coluna "features").
     """
-    raise NotImplementedError("TODO 1: implemente build_feature_vector")
+    assembler = VectorAssembler(inputCols=FEATURES, outputCol="features")
+    return assembler.transform(df)
 
 
 def train_classifier(treino):
     """
-    TODO 2:
+    Tarefa 2:
     Treine um classificador de Regressao Logistica (`LogisticRegression`
     do `pyspark.ml.classification`) usando a coluna "features" (ja
     montada por `build_feature_vector`) e a coluna de rotulo "label".
     Treine APENAS o LogisticRegression e retorne o MODELO TREINADO (ou
     seja, o resultado de `.fit(treino)`, nao o estimador em si).
     """
-    raise NotImplementedError("TODO 2: implemente train_classifier")
+    classificador = LogisticRegression(featuresCol="features", labelCol="label")
+    return classificador.fit(treino)
 
 
 def evaluate_accuracy(previsoes):
     """
-    TODO 3:
+    Tarefa 3:
     Receba o DataFrame `previsoes` (ja com as colunas "prediction" e
     "label") e calcule a ACURACIA dessas previsoes usando
     `MulticlassClassificationEvaluator` (metricName="accuracy"),
     comparando a coluna "prediction" com a coluna "label". Retorne a
     acuracia como um numero float entre 0 e 1.
     """
-    raise NotImplementedError("TODO 3: implemente evaluate_accuracy")
+    avaliador = MulticlassClassificationEvaluator(
+        labelCol="label",
+        predictionCol="prediction",
+        metricName="accuracy",
+    )
+    return float(avaliador.evaluate(previsoes))
 
 
 # ---------------------------------------------------------------------------
