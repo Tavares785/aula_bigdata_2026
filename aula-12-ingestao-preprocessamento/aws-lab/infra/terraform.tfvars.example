@@ -1,0 +1,22 @@
+# terraform.tfvars.example — aws-lab (aula-12 • pipeline MercadoFácil)
+# =============================================================================
+# Copie para terraform.tfvars e preencha:
+#     cp terraform.tfvars.example terraform.tfvars
+#
+# NUNCA coloque credenciais aqui. As credenciais temporárias do Learner Lab vão
+# em variáveis de ambiente (AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY /
+# AWS_SESSION_TOKEN). O terraform.tfvars está no .gitignore.
+# =============================================================================
+
+regiao = "us-east-1"
+
+# aws iam get-role --role-name LabRole --query Role.Arn --output text
+labrole_arn = "arn:aws:iam::000000000000:role/LabRole"
+
+# Nome GLOBALMENTE único: inclua o identificador do grupo.
+bucket_nome = "mercadofacil-pipeline-GRUPO"
+
+# Prefixo do Glue Job, Crawler e database (letras minúsculas, dígitos e "-").
+prefixo_recursos = "mercadofacil"
+
+glue_workers = 2
