@@ -18,7 +18,7 @@ from collections import defaultdict
 
 def aggregate_daily_totals(records):
     """
-    TODO 1:
+    Tarefa 1:
     Receba uma lista de dicionarios `records`, cada um com as chaves
     "date", "category" e "value". Retorne um dicionario {date:
     total_value}, somando "value" por "date" (ignorando a categoria),
@@ -31,24 +31,32 @@ def aggregate_daily_totals(records):
         ]
         aggregate_daily_totals(records) -> {"2026-01-01": 120.0}
     """
-    raise NotImplementedError("TODO 1: implemente aggregate_daily_totals")
+    totals = defaultdict(float)
+    for record in records:
+        totals[record["date"]] += record["value"]
+    # Datas no formato ISO (AAAA-MM-DD) ordenam corretamente como texto.
+    return {date: totals[date] for date in sorted(totals)}
 
 
 def top_categories(records, n):
     """
-    TODO 2:
-    Receba uma lista de dicionarios `records` (mesmo formato do TODO 1)
+    Tarefa 2:
+    Receba uma lista de dicionarios `records` (mesmo formato da Tarefa 1)
     e retorne as `n` categorias com MAIOR valor total (somando "value"
     por "category"), como uma lista de tuplas (category, total_value),
     ordenada do maior para o menor total. Em caso de empate, ordene pelo
     nome da categoria em ordem alfabetica.
     """
-    raise NotImplementedError("TODO 2: implemente top_categories")
+    totals = defaultdict(float)
+    for record in records:
+        totals[record["category"]] += record["value"]
+    ranking = sorted(totals.items(), key=lambda item: (-item[1], item[0]))
+    return ranking[:n]
 
 
 def compute_moving_average(values, window):
     """
-    TODO 3:
+    Tarefa 3:
     Receba uma lista de numeros `values` e um tamanho de janela
     `window`, e retorne uma lista de mesmo tamanho com a MEDIA MOVEL
     (moving average) de `values`, usando ate `window` elementos
@@ -64,4 +72,12 @@ def compute_moving_average(values, window):
         (na posicao 0: media de [1]; na posicao 1: media de [1,2];
          na posicao 2 em diante: media dos ultimos 3 valores)
     """
-    raise NotImplementedError("TODO 3: implemente compute_moving_average")
+    if window < 1:
+        raise ValueError("window deve ser um inteiro >= 1")
+
+    averages = []
+    for i in range(len(values)):
+        start = max(0, i - window + 1)
+        current_window = values[start:i + 1]
+        averages.append(round(sum(current_window) / len(current_window), 4))
+    return averages
