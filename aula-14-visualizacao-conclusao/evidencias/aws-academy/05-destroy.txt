@@ -1,0 +1,3 @@
+$ terraform plan -destroy / terraform apply
+Apply complete! Resources: 0 added, 0 changed, 9 destroyed.
+Bucket temporário ausente da listagem da conta.

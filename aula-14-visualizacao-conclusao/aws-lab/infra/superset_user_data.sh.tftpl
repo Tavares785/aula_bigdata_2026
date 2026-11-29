@@ -1,13 +1,22 @@
 #!/bin/bash
 # Roda uma vez, como root, no primeiro boot da EC2. Log: /var/log/superset-setup.log
 exec > /var/log/superset-setup.log 2>&1
-set -x
+set -euo pipefail
+umask 077
 
 dnf install -y docker
 systemctl enable --now docker
 
 mkdir -p /opt/superset
 cd /opt/superset
+install -d -m 755 /opt/superset/aula14
+base64 -d > aula14/publicar_superset.py <<'EOF'
+${publicar_py_b64}
+EOF
+base64 -d > aula14/views.sql <<'EOF'
+${sql_views_b64}
+EOF
+chmod 644 aula14/publicar_superset.py aula14/views.sql
 
 cat > Dockerfile <<'EOF'
 FROM apache/superset:3.1.3
@@ -20,13 +29,18 @@ cat > superset_config.py <<'EOF'
 SECRET_KEY = "${secret_key}"
 FEATURE_FLAGS = {"ENABLE_TEMPLATE_PROCESSING": True}
 EOF
+chmod 644 superset_config.py
 
 docker build -t superset-athena .
 
 docker run -d --name superset --restart unless-stopped -p 8088:8088 \
   -v /opt/superset/superset_config.py:/app/pythonpath/superset_config.py \
+  -v /opt/superset/aula14:/opt/aula14:ro \
   -v superset_home:/app/superset_home \
   -e AWS_DEFAULT_REGION=${regiao} \
+  -e AULA14_DATABASE=${database} \
+  -e AULA14_WORKGROUP=${workgroup} \
+  -e AULA14_RESULTS=${result_s3} \
   superset-athena
 
 # espera o container aceitar comandos
@@ -43,4 +57,5 @@ docker exec superset superset set-database-uri \
   --database_name "Athena - MercadoFacil" \
   --uri "awsathena+rest://:@athena.${regiao}.amazonaws.com:443/${database}?s3_staging_dir=${result_s3url}&work_group=${workgroup}"
 
+docker exec superset python /opt/aula14/publicar_superset.py
 echo "SUPERSET PRONTO"

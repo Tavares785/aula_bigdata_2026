@@ -6,6 +6,12 @@ variable "regiao" {
   default     = "us-east-1"
 }
 
+variable "local_bash" {
+  description = "Executável do Bash usado pelo AWS CLI no provisionamento local."
+  type        = string
+  default     = "bash"
+}
+
 variable "bucket_nome" {
   description = "Nome GLOBALMENTE unico do bucket S3 (ex.: aula14-grupo3-rm12345)."
   type        = string

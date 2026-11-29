@@ -34,25 +34,39 @@ resource "terraform_data" "bucket" {
   input = {
     bucket = var.bucket_nome
     regiao = var.regiao
+    bash   = var.local_bash
   }
 
-  triggers_replace = [var.bucket_nome, var.regiao, filemd5(local.csv_local), filemd5(local.chuva_local), filemd5(local.feriados_local)]
+  triggers_replace = [var.bucket_nome, var.regiao]
 
   provisioner "local-exec" {
-    command = <<-CMD
-      set -e
-      aws s3api create-bucket --bucket "${var.bucket_nome}" --region "${var.regiao}" >/dev/null 2>&1 || true
+    interpreter = [var.local_bash, "-c"]
+    command     = <<-CMD
+      set -eu
+      aws s3api create-bucket --bucket "${var.bucket_nome}" --region "${var.regiao}"
       aws s3api put-public-access-block --bucket "${var.bucket_nome}" \
-        --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
-      aws s3 cp "${local.csv_local}" "${local.csv_s3}pedidos_mercadofacil_tratado.csv"
-      aws s3 cp "${local.chuva_local}" "${local.chuva_s3}chuva_diaria.csv"
-      aws s3 cp "${local.feriados_local}" "${local.feriados_s3}feriados.csv"
+        --region "${var.regiao}" --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
     CMD
   }
 
   provisioner "local-exec" {
-    when    = destroy
-    command = "aws s3 rb s3://${self.input.bucket} --force || true"
+    when        = destroy
+    interpreter = [self.input.bash, "-c"]
+    command     = "aws s3 rb s3://${self.input.bucket} --region ${self.input.regiao} --force"
+  }
+}
+
+resource "terraform_data" "csv_upload" {
+  triggers_replace = [terraform_data.bucket.id, filemd5(local.csv_local), filemd5(local.chuva_local), filemd5(local.feriados_local)]
+
+  provisioner "local-exec" {
+    interpreter = [var.local_bash, "-c"]
+    command     = <<-CMD
+      set -eu
+      aws s3 cp "${local.csv_local}" "${local.csv_s3}pedidos_mercadofacil_tratado.csv" --region "${var.regiao}" --only-show-errors
+      aws s3 cp "${local.chuva_local}" "${local.chuva_s3}chuva_diaria.csv" --region "${var.regiao}" --only-show-errors
+      aws s3 cp "${local.feriados_local}" "${local.feriados_s3}feriados.csv" --region "${var.regiao}" --only-show-errors
+    CMD
   }
 }
 
@@ -302,15 +316,21 @@ resource "aws_instance" "superset" {
     volume_type = "gp3"
   }
 
-  user_data = templatefile("${path.module}/superset_user_data.sh.tftpl", {
-    regiao       = var.regiao
-    bucket       = var.bucket_nome
-    workgroup    = aws_athena_workgroup.aula14.name
-    database     = aws_glue_catalog_database.mercadofacil.name
-    senha        = var.superset_senha
-    secret_key   = sha256("${var.bucket_nome}-${var.superset_senha}")
-    result_s3url = urlencode("s3://${var.bucket_nome}/athena-results/")
-  })
+  user_data_base64 = base64gzip(templatefile("${path.module}/superset_user_data.sh.tftpl", {
+    regiao          = var.regiao
+    workgroup       = aws_athena_workgroup.aula14.name
+    database        = aws_glue_catalog_database.mercadofacil.name
+    senha           = var.superset_senha
+    secret_key      = sha256("${var.bucket_nome}-${var.superset_senha}")
+    result_s3       = "s3://${var.bucket_nome}/athena-results/"
+    result_s3url    = urlencode("s3://${var.bucket_nome}/athena-results/")
+    publicar_py_b64 = filebase64("${path.module}/../scripts/publicar_superset.py")
+    sql_views_b64 = base64encode(join("\n", [
+      file("${path.module}/../sql/02_views_prontas.sql"),
+      file("${path.module}/../sql/03_views_atividade.sql"),
+      file("${path.module}/../sql/04_painel_superset.sql")
+    ]))
+  }))
 
-  depends_on = [aws_athena_workgroup.aula14, aws_glue_catalog_table.pedidos, aws_glue_catalog_table.chuva_diaria, aws_glue_catalog_table.feriados]
+  depends_on = [terraform_data.csv_upload, aws_athena_workgroup.aula14, aws_glue_catalog_table.pedidos, aws_glue_catalog_table.chuva_diaria, aws_glue_catalog_table.feriados]
 }
