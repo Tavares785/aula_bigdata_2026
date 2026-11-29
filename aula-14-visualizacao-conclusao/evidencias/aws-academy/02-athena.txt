@@ -1,0 +1,11 @@
+$ aws athena start-query-execution
+SELECT COUNT(*) AS itens, COUNT(DISTINCT p.pedido_id) AS pedidos,
+       COUNT_IF(p.status_pedido = 'entregue') AS entregues,
+       COUNT_IF(p.status_pedido = 'entregue' AND p.atraso_dias > 0) AS atrasados,
+       COUNT_IF(c.chuva_3d_mm IS NULL) AS sem_chuva
+FROM pedidos p
+LEFT JOIN chuva_diaria c ON p.cidade = c.cidade AND p.data_pedido = c.dia
+QueryExecutionId: 477c2938-fba7-4a26-9853-042f9a622c43
+Estado: SUCCEEDED
+itens | pedidos | entregues | atrasados | sem_chuva
+10000 | 7255    | 9244      | 1504      | 0

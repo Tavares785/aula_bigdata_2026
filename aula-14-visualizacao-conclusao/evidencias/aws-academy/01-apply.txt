@@ -1,0 +1,8 @@
+$ terraform apply
+Apply complete! Resources: 9 added, 0 changed, 0 destroyed.
+athena_workgroup = "wg-mercadofacil-aula14-6325171-3noefx"
+bucket_nome = "mercadofacil-aula14-6325171-3noefx"
+glue_database = "mercadofacil_aula14_3noefx"
+superset_dashboard_url = "http://[IP]:8088/superset/dashboard/mercadofacil-aula14/"
+superset_url = "http://[IP]:8088"
+superset_usuario = "admin"

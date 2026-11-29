@@ -14,7 +14,7 @@ Os **9.244 itens entregues** somaram **R$ 3.297.891,59** em receita, distribuíd
 
 ## Visualizações Criadas
 
-O dashboard publicado no **Superset** consulta o Athena a partir da view `vw_painel_itens`. Os filtros **Região** e **Canal** são aplicados antes da agregação, preservando os denominadores de cada métrica. A versão na AWS inclui sete gráficos e quatro indicadores. A URL está no output `superset_dashboard_url` do Terraform. A [captura na AWS](evidencias/dashboard-aws-norte.png) mostra a taxa de atraso de 24,16% com o filtro Norte aplicado. O [painel HTML local](evidencias/mercadofacil.html) fica disponível para demonstrações offline.
+O dashboard publicado no **Superset** consulta o Athena a partir da view `vw_painel_itens`. Os filtros **Região** e **Canal** são aplicados antes da agregação, preservando os denominadores de cada métrica. A versão na AWS inclui sete gráficos e quatro indicadores. Durante a implantação, o Terraform informa a URL no output `superset_dashboard_url`. A [captura na AWS](evidencias/dashboard-aws-norte.png) mostra a taxa de atraso de 24,16% com o filtro Norte aplicado. O [painel HTML local](evidencias/mercadofacil.html) fica disponível para demonstrações offline.
 
 | Tipo | View de referência | Pergunta e decisão |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ O dashboard publicado no **Superset** consulta o Athena a partir da view `vw_pai
 
 A unidade de análise altera as métricas. Cada linha representa um item e um pedido pode ocupar várias linhas. Por isso, a receita soma itens entregues, o ticket divide essa receita por pedidos distintos e as taxas de atraso ou devolução são calculadas no nível do item. As notas ausentes ficam fora da média. A validação da cardinalidade de cidade e data evita que o cruzamento com chuva multiplique os itens.
 
-O fluxo executado foi S3 → Glue Data Catalog → Athena → Superset em EC2. A consulta de validação do Athena (`d3049681-1348-4f58-be89-9607732a8b6a`) retornou 10.000 itens, 7.255 pedidos distintos, 9.244 itens entregues, 1.504 atrasados entre os entregues e cobertura de chuva para todos os itens. Os pedidos são simulados e as bases de chuva e feriados vêm de fontes públicas.
+O fluxo executado foi S3 → Glue Data Catalog → Athena → Superset em EC2. A consulta de validação do Athena (`477c2938-fba7-4a26-9853-042f9a622c43`) retornou 10.000 itens, 7.255 pedidos distintos, 9.244 itens entregues, 1.504 atrasados entre os entregues e cobertura de chuva para todos os itens. Os pedidos são simulados e as bases de chuva e feriados vêm de fontes públicas.
 
 Para evoluir o trabalho, vale registrar as fórmulas e os denominadores antes de dividir a implementação entre SQL, painel e apresentação. Uma próxima análise pode comparar rotas semelhantes por transportadora, período e volume, além de medir a cobertura das avaliações por faixa de atraso.
 
@@ -52,4 +52,4 @@ Para evoluir o trabalho, vale registrar as fórmulas e os denominadores antes de
 - [x] Apresentação final do projeto pronta.
 - [x] Captura do dashboard Superset com filtro ativo e HTML interativo incluídos em `evidencias/`.
 
-O relatório registra a execução anterior na AWS. A pasta de evidências contém a captura do Superset e a versão local do painel. Faltam as capturas do `terraform apply`, da consulta no Athena e do `terraform destroy`. O estado atual dos recursos precisa ser confirmado em uma sessão do AWS Academy.
+A execução no AWS Academy registrou [provisionamento, validação no Athena, Superset e encerramento](evidencias/aws-academy/README.md). A infraestrutura temporária foi removida após a coleta. O painel HTML continua disponível para apresentação offline.
