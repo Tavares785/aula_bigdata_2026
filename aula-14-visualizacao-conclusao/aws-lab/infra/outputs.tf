@@ -22,3 +22,8 @@ output "superset_usuario" {
   description = "Usuario admin do Superset."
   value       = var.criar_superset ? "admin" : "-"
 }
+
+output "superset_dashboard_url" {
+  description = "URL do dashboard publicado automaticamente pelo bootstrap da EC2."
+  value       = var.criar_superset ? "http://${aws_instance.superset[0].public_ip}:8088/superset/dashboard/mercadofacil-aula14/" : null
+}
