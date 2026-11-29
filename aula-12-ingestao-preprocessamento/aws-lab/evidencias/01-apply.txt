@@ -1,0 +1,7 @@
+$ terraform apply
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+athena_workgroup = "mercadofacil-aula12"
+bucket = "mercadofacil-6325171-bigdata-cloud-12-jmmq4i"
+glue_crawler = "mercadofacil-aula12-gold"
+glue_database = "mercadofacil_aula12"
+glue_job = "mercadofacil-aula12-etl"

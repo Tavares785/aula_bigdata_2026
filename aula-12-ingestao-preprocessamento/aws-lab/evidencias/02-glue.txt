@@ -1,0 +1,10 @@
+$ aws glue get-job-run
+{
+    "Job": "mercadofacil-aula12-etl",
+    "JobRunId": "jr_f01b36894f7940999b828fee7bed6a45593a252a16aca94ad20ea1ebb653c3cf",
+    "Estado": "SUCCEEDED",
+    "Glue": "4.0",
+    "Inicio": "2026-11-29T19:39:39.589000-03:00",
+    "Fim": "2026-11-29T19:41:09.257000-03:00",
+    "Segundos": 83
+}

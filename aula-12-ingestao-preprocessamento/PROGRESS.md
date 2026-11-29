@@ -2,7 +2,7 @@
 
 ## O que foi feito nesta etapa
 
-O [ETL](aws-lab/job/etl.py) lê o CSV bruto da MercadoFácil, tipa e normaliza os itens, envia linhas rejeitadas para a quarentena e grava a silver e duas tabelas gold em Parquet. A gold cobre logística mensal e experiência por faixa de atraso. As evidências de provisionamento, execução no Glue, consulta no Athena e encerramento ficam pendentes de uma sessão do AWS Academy.
+O [ETL](aws-lab/job/etl.py) lê o CSV bruto da MercadoFácil, tipa e normaliza os itens, envia linhas rejeitadas para a quarentena e grava a silver e duas tabelas gold em Parquet. A gold cobre logística mensal e experiência por faixa de atraso. A execução no AWS Academy concluiu o provisionamento, o Glue Job, o Crawler, as consultas no Athena e o encerramento. As capturas e saídas estão na [pasta de evidências](aws-lab/evidencias/README.md).
 
 A execução local com PySpark 3.5.1 preservou a contagem das **10.000 linhas** de entrada. A silver recebeu **9.508 itens** e a quarentena registrou **492 ocorrências**, incluindo 200 cópias duplicadas. Os 292 restantes falharam em pelo menos uma validação da silver.
 
