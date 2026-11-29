@@ -11,6 +11,7 @@ crash.log
 
 # --- Arquivos de variaveis com valores reais (NUNCA versionar) ---
 *.tfvars
+*.tfvars.json
 !*.tfvars.example
 
 # --- Credenciais e segredos (NUNCA versionar) ---
