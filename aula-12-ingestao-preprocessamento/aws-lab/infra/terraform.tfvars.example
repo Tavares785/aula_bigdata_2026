@@ -1,0 +1,2 @@
+bucket_nome  = "mercadofacil-aula12-seu-grupo"
+lab_role_arn = "arn:aws:iam::000000000000:role/LabRole"

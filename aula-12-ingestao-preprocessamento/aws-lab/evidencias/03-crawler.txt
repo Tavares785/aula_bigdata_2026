@@ -1,0 +1,13 @@
+$ aws glue get-crawler
+{
+    "Crawler": "mercadofacil-aula12-gold",
+    "Banco": "mercadofacil_aula12",
+    "Estado": "READY",
+    "Execucao": "SUCCEEDED",
+    "Inicio": "2026-11-29T19:41:16-03:00"
+}
+$ aws glue get-tables
+[
+    "experiencia_pontualidade",
+    "logistica_mensal"
+]
