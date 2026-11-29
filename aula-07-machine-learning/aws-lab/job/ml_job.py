@@ -13,9 +13,7 @@ Fluxo do `main()` (Req 9.1-9.3):
   6. Imprime as metricas no stdout (vao para o CloudWatch).
   7. Grava `output/metrics` e `output/predictions` no S3 (`--OUTPUT`).
 
-As tres funcoes `build_feature_vector`, `train_classifier` e `evaluate_accuracy`
-sao implementadas pelo aluno (tarefa 3.2) — aqui ficam apenas como placeholders
-que levantam `NotImplementedError`.
+As tres funcoes do pipeline podem ser chamadas com DataFrames do Spark local.
 """
 
 import sys
@@ -46,10 +44,7 @@ FEATURES = ["meses_ativo", "gasto_mensal", "chamados_suporte", "atraso_pagamento
 
 
 # ---------------------------------------------------------------------------
-# Funcoes do aluno (TODO) — placeholders temporarios.
-# A tarefa 3.2 refina estas tres funcoes com as docstrings/mensagens exatas.
-# O `main()` abaixo ja as CHAMA; por isso elas precisam existir para o modulo
-# compilar nesta etapa.
+# Transformacao, treinamento e avaliacao do pipeline.
 # ---------------------------------------------------------------------------
 def build_feature_vector(df):
     """
@@ -62,7 +57,7 @@ def build_feature_vector(df):
     retorne o DataFrame resultante (com todas as colunas originais + a
     nova coluna "features").
     """
-    raise NotImplementedError("TODO 1: implemente build_feature_vector")
+    return VectorAssembler(inputCols=FEATURES, outputCol="features").transform(df)
 
 
 def train_classifier(treino):
@@ -74,7 +69,7 @@ def train_classifier(treino):
     Treine APENAS o LogisticRegression e retorne o MODELO TREINADO (ou
     seja, o resultado de `.fit(treino)`, nao o estimador em si).
     """
-    raise NotImplementedError("TODO 2: implemente train_classifier")
+    return LogisticRegression(featuresCol="features", labelCol="label").fit(treino)
 
 
 def evaluate_accuracy(previsoes):
@@ -86,7 +81,10 @@ def evaluate_accuracy(previsoes):
     comparando a coluna "prediction" com a coluna "label". Retorne a
     acuracia como um numero float entre 0 e 1.
     """
-    raise NotImplementedError("TODO 3: implemente evaluate_accuracy")
+    evaluator = MulticlassClassificationEvaluator(
+        labelCol="label", predictionCol="prediction", metricName="accuracy"
+    )
+    return evaluator.evaluate(previsoes)
 
 
 # ---------------------------------------------------------------------------

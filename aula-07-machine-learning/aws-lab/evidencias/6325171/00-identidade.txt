@@ -1,0 +1,6 @@
+$ aws sts get-caller-identity
+{
+    "UserId": "AROAQ3EGWJB4VJD4T52NR:user5395263=Nicolas_de_Jesus_Silva_",
+    "Account": "[CONTA]",
+    "Arn": "arn:aws:sts::[CONTA]:assumed-role/voclabs/user5395263=Nicolas_de_Jesus_Silva_"
+}

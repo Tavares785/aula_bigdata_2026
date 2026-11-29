@@ -1,0 +1,10 @@
+$ aws glue get-job-run
+{
+    "Job": "job-aula07-ml-churn",
+    "JobRunId": "jr_0c40d7f3252ea8e7ecc6eae8f7370eede87bd1b42e631b2a0ed27318f973d901",
+    "Estado": "SUCCEEDED",
+    "Glue": "4.0",
+    "Inicio": "2026-11-29T19:39:30.712000-03:00",
+    "Fim": "2026-11-29T19:41:05.719000-03:00",
+    "Segundos": 87
+}
