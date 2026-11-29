@@ -1,38 +1,72 @@
-"""
-Aula 13 - Analise e Construcao de Modelos em Larga Escala
-Etapa do projeto: implemente aqui a analise, o modelo de Machine
-Learning ou o pipeline de NLP do seu grupo, usando os dados ja
-pre-processados na Aula 12.
+"""Resume as tabelas gold da Aula 12 com PySpark."""
 
-Assim como no arquivo da Aula 12, o CI verifica apenas se as funcoes
-abaixo foram implementadas (estrutura), nao se os RESULTADOS estao
-corretos -- isso depende do dataset e do problema escolhidos pelo seu
-grupo, e e avaliado pelo professor na revisao da PR.
-"""
+import argparse
+import json
+
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
+
+
+def indicadores_logistica(dados, dimensoes):
+    agrupados = dados.groupBy(*dimensoes).agg(
+        F.sum("itens_entregues").alias("itens_entregues"),
+        F.sum("itens_com_prazo").alias("itens_com_prazo"),
+        F.sum("itens_atrasados").alias("itens_atrasados"),
+    )
+    return agrupados.withColumn("percentual_atraso", F.when(
+        F.col("itens_com_prazo") > 0,
+        F.round(100 * F.col("itens_atrasados") / F.col("itens_com_prazo"), 2),
+    ))
 
 
 def build_model_or_analysis(preprocessed_data):
-    """
-    Implemente aqui a analise principal do seu projeto: pode ser o
-    treinamento de um modelo de classificacao/clustering/regressao com
-    Spark MLlib, um pipeline de NLP (analise de sentimento, topicos),
-    ou outra tecnica de analise de dados em larga escala vista no
-    curso.
-
-    Retorne o resultado da analise (ex: um modelo treinado, um
-    DataFrame com os resultados, etc.) -- o formato fica a criterio do
-    seu grupo, desde que `summarize_results` (abaixo) saiba lidar com
-    ele.
-    """
-    raise NotImplementedError("Implemente a analise/modelo do seu projeto")
+    """Recebe um dicionário com os DataFrames gold das duas tabelas."""
+    logistica = preprocessed_data["logistica_mensal"]
+    experiencia = preprocessed_data["experiencia_pontualidade"]
+    por_regiao = indicadores_logistica(logistica, ["regiao"]).orderBy(
+        F.desc_nulls_last("percentual_atraso"), "regiao"
+    )
+    por_mes = indicadores_logistica(logistica, ["mes"]).withColumn(
+        "mes", F.date_format("mes", "yyyy-MM-dd")
+    ).orderBy("mes")
+    ordem_faixas = F.create_map(
+        F.lit("No prazo"), F.lit(0),
+        F.lit("1–3 dias"), F.lit(1),
+        F.lit("4–7 dias"), F.lit(2),
+        F.lit("8+ dias"), F.lit(3),
+    )
+    por_faixa = experiencia.select(
+        "faixa_atraso", "itens_com_prazo", "itens_avaliados",
+        F.when(F.col("itens_avaliados") > 0,
+               F.round(F.col("soma_notas") / F.col("itens_avaliados"), 2)).alias("nota_media"),
+        F.when(F.col("itens_com_prazo") > 0,
+               F.round(100 * F.col("itens_devolvidos") / F.col("itens_com_prazo"), 2)).alias("percentual_devolucao"),
+    ).orderBy(F.element_at(ordem_faixas, F.col("faixa_atraso")))
+    return {"por_regiao": por_regiao, "por_mes": por_mes, "por_faixa": por_faixa}
 
 
 def summarize_results(analysis_output):
-    """
-    Receba o resultado de `build_model_or_analysis` e produza um
-    resumo dos resultados (ex: metricas do modelo, principais insights
-    encontrados, tabela de topicos mais frequentes, etc.) em um formato
-    legivel -- pode ser uma string, um dicionario ou um DataFrame
-    pequeno com os resultados finais.
-    """
-    raise NotImplementedError("Implemente o resumo dos resultados do seu projeto")
+    """Coleta apenas os resultados agregados e formata as datas como ISO."""
+    return {
+        nome: [linha.asDict() for linha in tabela.collect()]
+        for nome, tabela in analysis_output.items()
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gold", required=True, help="Diretório local ou caminho S3 da gold")
+    args = parser.parse_args()
+    spark = SparkSession.builder.appName("mercadofacil-aula13").getOrCreate()
+    try:
+        dados = {
+            nome: spark.read.parquet(f"{args.gold.rstrip('/')}/{nome}")
+            for nome in ("logistica_mensal", "experiencia_pontualidade")
+        }
+        print(json.dumps(summarize_results(build_model_or_analysis(dados)), ensure_ascii=False, indent=2))
+    finally:
+        spark.stop()
+
+
+if __name__ == "__main__":
+    main()
