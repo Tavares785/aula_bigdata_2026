@@ -1,0 +1,4 @@
+$ aws s3 cp .../output/metrics/<part> -
+metrica,valor
+accuracy,1.0
+areaUnderROC,1.0

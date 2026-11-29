@@ -1,0 +1,5 @@
+$ terraform apply
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+bucket_nome = "mercadofacil-6325171-bigdata-cloud-07-myxfkm"
+glue_job_nome = "job-aula07-ml-churn"
+labrole_arn = "arn:aws:iam::[CONTA]:role/LabRole"

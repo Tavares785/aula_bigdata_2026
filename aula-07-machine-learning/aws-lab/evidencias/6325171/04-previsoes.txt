@@ -1,0 +1,12 @@
+$ aws s3 cp .../output/predictions/<part> -
+meses_ativo,gasto_mensal,chamados_suporte,atraso_pagamento,label,prediction
+2,41.0,8,1,1,1.0
+3,30.0,5,1,1,1.0
+3,35.0,6,1,1,1.0
+3,39.0,6,0,1,1.0
+5,60.0,4,1,1,1.0
+5,62.0,5,1,1,1.0
+6,70.0,5,1,1,1.0
+29,105.0,2,0,0,0.0
+32,125.0,2,0,0,0.0
+35,140.0,0,0,0,0.0

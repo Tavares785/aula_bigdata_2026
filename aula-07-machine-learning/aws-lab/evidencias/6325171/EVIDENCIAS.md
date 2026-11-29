@@ -15,9 +15,15 @@ O lab em `src/ml_pipeline.py` passou nos cinco testes com Spark 3.5.1 e Java 17.
 
 O modelo acertou as duas classes nessa amostra sintética e pequena. Para estimar desempenho fora do exercício, seria preciso validar com uma amostra independente e representativa.
 
-## Evidências pendentes no AWS Academy
+## Execução no AWS Academy
 
-- Identidade ativa do Learner Lab e `terraform apply` concluído.
-- Glue Job em estado `SUCCEEDED`, com `JobRunId`.
-- Métricas e amostra de previsões gravadas no S3, consultadas com `ver_resultado.sh`.
-- Infraestrutura encerrada com `terraform destroy`.
+O job do Glue 4.0 terminou com estado `SUCCEEDED`. O S3 retornou **acurácia 1,00** e **AUC-ROC 1,00** na amostra didática. A amostra de previsão mostra o rótulo de referência, a classe prevista e a probabilidade. As métricas descrevem somente o conjunto de teste deste exercício.
+
+| Etapa | Evidência visual | Saída do terminal |
+| --- | --- | --- |
+| Identidade AWS com conta mascarada | [PNG](00-identidade.png) | [TXT](00-identidade.txt) |
+| Provisionamento | [PNG](01-apply.png) | [TXT](01-apply.txt) |
+| Glue com JobRunId | [PNG](02-glue.png) | [TXT](02-glue.txt) |
+| Métricas lidas do S3 | [PNG](03-metricas.png) | [TXT](03-metricas.txt) |
+| Amostra de previsões | [PNG](04-previsoes.png) | [TXT](04-previsoes.txt) |
+| Encerramento e verificação do bucket | [PNG](05-destroy.png) | [TXT](05-destroy.txt) |
