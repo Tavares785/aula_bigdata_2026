@@ -1,0 +1,11 @@
+# Copie para terraform.tfvars (que esta no .gitignore) e preencha.
+# Credenciais NAO vao aqui: exporte AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY /
+# AWS_SESSION_TOKEN (Learner Lab -> AWS Details -> Show).
+
+regiao = "us-east-1"
+
+# aws iam get-role --role-name LabRole --query Role.Arn --output text
+labrole_arn = "arn:aws:iam::000000000000:role/LabRole"
+
+# Nome globalmente unico
+bucket_nome = "mercadofacil-aula12-6325300"
