@@ -1,0 +1,3 @@
+# Copie para terraform.tfvars (ignorado pelo git) e ajuste.
+lab_role_arn = "arn:aws:iam::<ID_DA_CONTA>:role/LabRole"
+bucket_name  = "mercadofacil-aula12-4025109-<sufixo-unico>"
