@@ -1,0 +1,340 @@
+{
+  "geral": {
+    "itens_silver": 9278,
+    "pedidos_distintos": 6803,
+    "pedidos_com_prazo_conhecido": 5873,
+    "pedidos_atrasados": 1359,
+    "taxa_atraso_pedidos": 0.2314,
+    "atraso_medio_dias": 1.3497,
+    "nota_media_atrasados": 2.9356,
+    "nota_media_no_prazo": 4.4084,
+    "receita_total_itens": 2968060.39,
+    "definicao": "pedidos mensuraveis = status entregue com prazo_real conhecido; taxa_atraso usa denominador explicito (pedidos mensuraveis)"
+  },
+  "atraso_por_estado": [
+    {
+      "estado": "AM",
+      "pedidos_mensuraveis": 147,
+      "atrasados": 54,
+      "atraso_medio_dias": 2.38,
+      "taxa_atraso": 0.3673
+    },
+    {
+      "estado": "BA",
+      "pedidos_mensuraveis": 348,
+      "atrasados": 128,
+      "atraso_medio_dias": 2.06,
+      "taxa_atraso": 0.3678
+    },
+    {
+      "estado": "CE",
+      "pedidos_mensuraveis": 280,
+      "atrasados": 96,
+      "atraso_medio_dias": 2.05,
+      "taxa_atraso": 0.3429
+    },
+    {
+      "estado": "DF",
+      "pedidos_mensuraveis": 218,
+      "atrasados": 41,
+      "atraso_medio_dias": 1.21,
+      "taxa_atraso": 0.1881
+    },
+    {
+      "estado": "MG",
+      "pedidos_mensuraveis": 756,
+      "atrasados": 150,
+      "atraso_medio_dias": 1.22,
+      "taxa_atraso": 0.1984
+    },
+    {
+      "estado": "PA",
+      "pedidos_mensuraveis": 106,
+      "atrasados": 28,
+      "atraso_medio_dias": 1.46,
+      "taxa_atraso": 0.2642
+    },
+    {
+      "estado": "PE",
+      "pedidos_mensuraveis": 374,
+      "atrasados": 132,
+      "atraso_medio_dias": 2.07,
+      "taxa_atraso": 0.3529
+    },
+    {
+      "estado": "PR",
+      "pedidos_mensuraveis": 426,
+      "atrasados": 88,
+      "atraso_medio_dias": 1.03,
+      "taxa_atraso": 0.2066
+    },
+    {
+      "estado": "RJ",
+      "pedidos_mensuraveis": 791,
+      "atrasados": 167,
+      "atraso_medio_dias": 1.33,
+      "taxa_atraso": 0.2111
+    },
+    {
+      "estado": "RS",
+      "pedidos_mensuraveis": 478,
+      "atrasados": 95,
+      "atraso_medio_dias": 1.15,
+      "taxa_atraso": 0.1987
+    },
+    {
+      "estado": "SP",
+      "pedidos_mensuraveis": 1949,
+      "atrasados": 380,
+      "atraso_medio_dias": 1.1,
+      "taxa_atraso": 0.195
+    }
+  ],
+  "atraso_por_transportadora": [
+    {
+      "transportadora": "Correios",
+      "pedidos_mensuraveis": 2388,
+      "atrasados": 636,
+      "atraso_medio_dias": 1.55,
+      "taxa_atraso": 0.2663
+    },
+    {
+      "transportadora": "Entrega Propria",
+      "pedidos_mensuraveis": 879,
+      "atrasados": 188,
+      "atraso_medio_dias": 1.29,
+      "taxa_atraso": 0.2139
+    },
+    {
+      "transportadora": "Jadlog",
+      "pedidos_mensuraveis": 1172,
+      "atrasados": 258,
+      "atraso_medio_dias": 1.3,
+      "taxa_atraso": 0.2201
+    },
+    {
+      "transportadora": "Loggi",
+      "pedidos_mensuraveis": 1434,
+      "atrasados": 277,
+      "atraso_medio_dias": 1.09,
+      "taxa_atraso": 0.1932
+    }
+  ],
+  "atraso_por_centro_distribuicao": [
+    {
+      "centro_distribuicao": "CD-CENTRO-OESTE",
+      "pedidos_mensuraveis": 215,
+      "atrasados": 40,
+      "atraso_medio_dias": 1.2,
+      "taxa_atraso": 0.186
+    },
+    {
+      "centro_distribuicao": "CD-NORDESTE",
+      "pedidos_mensuraveis": 987,
+      "atrasados": 347,
+      "atraso_medio_dias": 2.04,
+      "taxa_atraso": 0.3516
+    },
+    {
+      "centro_distribuicao": "CD-NORTE",
+      "pedidos_mensuraveis": 248,
+      "atrasados": 79,
+      "atraso_medio_dias": 1.95,
+      "taxa_atraso": 0.3185
+    },
+    {
+      "centro_distribuicao": "CD-SUDESTE",
+      "pedidos_mensuraveis": 3449,
+      "atrasados": 686,
+      "atraso_medio_dias": 1.18,
+      "taxa_atraso": 0.1989
+    },
+    {
+      "centro_distribuicao": "CD-SUL",
+      "pedidos_mensuraveis": 896,
+      "atrasados": 181,
+      "atraso_medio_dias": 1.09,
+      "taxa_atraso": 0.202
+    },
+    {
+      "centro_distribuicao": "DESCONHECIDO",
+      "pedidos_mensuraveis": 149,
+      "atrasados": 42,
+      "atraso_medio_dias": 1.39,
+      "taxa_atraso": 0.2819
+    }
+  ],
+  "atraso_vs_nota": [
+    {
+      "faixa_atraso": "1_5_dias",
+      "itens": 956,
+      "nota_media_itens": 3.29
+    },
+    {
+      "faixa_atraso": "6_10_dias",
+      "itens": 955,
+      "nota_media_itens": 2.66
+    },
+    {
+      "faixa_atraso": "mais_10_dias",
+      "itens": 409,
+      "nota_media_itens": 3.98
+    },
+    {
+      "faixa_atraso": "no_prazo",
+      "itens": 6102,
+      "nota_media_itens": 4.3
+    },
+    {
+      "faixa_atraso": "sem_entrega",
+      "itens": 856,
+      "nota_media_itens": 4.49
+    }
+  ],
+  "sazonalidade": [
+    {
+      "mes": 1,
+      "pedidos": 504,
+      "receita": 209942.24,
+      "cancel_dev": 85,
+      "atraso_medio_dias": 1.11
+    },
+    {
+      "mes": 2,
+      "pedidos": 461,
+      "receita": 197867.38,
+      "cancel_dev": 87,
+      "atraso_medio_dias": 0.91
+    },
+    {
+      "mes": 3,
+      "pedidos": 531,
+      "receita": 248448.9,
+      "cancel_dev": 90,
+      "atraso_medio_dias": 1.2
+    },
+    {
+      "mes": 4,
+      "pedidos": 493,
+      "receita": 195097.27,
+      "cancel_dev": 101,
+      "atraso_medio_dias": 0.89
+    },
+    {
+      "mes": 5,
+      "pedidos": 514,
+      "receita": 231965.24,
+      "cancel_dev": 96,
+      "atraso_medio_dias": 0.98
+    },
+    {
+      "mes": 6,
+      "pedidos": 508,
+      "receita": 210498.99,
+      "cancel_dev": 78,
+      "atraso_medio_dias": 1.11
+    },
+    {
+      "mes": 7,
+      "pedidos": 522,
+      "receita": 206254.07,
+      "cancel_dev": 85,
+      "atraso_medio_dias": 1.07
+    },
+    {
+      "mes": 8,
+      "pedidos": 560,
+      "receita": 290646.14,
+      "cancel_dev": 98,
+      "atraso_medio_dias": 1.21
+    },
+    {
+      "mes": 9,
+      "pedidos": 468,
+      "receita": 225548.02,
+      "cancel_dev": 98,
+      "atraso_medio_dias": 0.96
+    },
+    {
+      "mes": 10,
+      "pedidos": 549,
+      "receita": 271835.53,
+      "cancel_dev": 74,
+      "atraso_medio_dias": 1.2
+    },
+    {
+      "mes": 11,
+      "pedidos": 841,
+      "receita": 280695.45,
+      "cancel_dev": 119,
+      "atraso_medio_dias": 2.08
+    },
+    {
+      "mes": 12,
+      "pedidos": 852,
+      "receita": 399261.16,
+      "cancel_dev": 144,
+      "atraso_medio_dias": 1.84
+    }
+  ],
+  "modelo": {
+    "algoritmos": "Regressao Logistica (pesos de classe, CV 5-fold) + Random Forest",
+    "n_pedidos_modelo": 5777,
+    "n_train": 4669,
+    "n_test": 1108,
+    "auc_lr_cv_mean": 0.6071,
+    "auc_lr_cv_std": 0.0087,
+    "auc_rf_test": 0.6484,
+    "auc_pr_rf_test": 0.3327,
+    "precision_rf_test": 0.3166,
+    "recall_rf_test": 0.506,
+    "f1_rf_test": 0.3895,
+    "taxa_base_teste": 0.2247,
+    "taxa_atraso_top20pct_risco": 0.3665,
+    "lift_top20pct": 1.6309,
+    "feature_importances_rf": [
+      {
+        "feature": "mes",
+        "importance": 0.2119
+      },
+      {
+        "feature": "estado_idx",
+        "importance": 0.1294
+      },
+      {
+        "feature": "categoria_idx",
+        "importance": 0.1133
+      },
+      {
+        "feature": "centro_distribuicao_idx",
+        "importance": 0.1068
+      },
+      {
+        "feature": "log_preco",
+        "importance": 0.0962
+      },
+      {
+        "feature": "canal_idx",
+        "importance": 0.0863
+      },
+      {
+        "feature": "transportadora_idx",
+        "importance": 0.0785
+      },
+      {
+        "feature": "forma_pagamento_idx",
+        "importance": 0.062
+      }
+    ],
+    "nota": "features restritas a informacoes conhecidas na compra (sem prazo_real_dias/data_entrega/atraso); metricas ricas no conjunto de teste (20% holdout)"
+  },
+  "_meta": {
+    "csv": "pedidos_mercadofacil.csv",
+    "csv_sha256": "e4a9a835adcd3b306212b7e127733490239bfc5a0704b369b1e2d45f5792f01a",
+    "linhas_raw": 10000,
+    "silver_linhas": 9278,
+    "quarentena_linhas": 522,
+    "spark": "3.5.1",
+    "observacao": "silver reconstruida localmente (Spark 3.5, sem AWS) com as mesmas regras do ETL da Aula 12; execucao no Learner Lab pendente do acesso"
+  }
+}
