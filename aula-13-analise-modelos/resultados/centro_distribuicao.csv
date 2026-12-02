@@ -1,0 +1,7 @@
+centro_distribuicao,pedidos_mensuraveis,atrasados,atraso_medio_dias,taxa_atraso
+CD-CENTRO-OESTE,215,40,1.2,0.186
+CD-NORDESTE,987,347,2.04,0.3516
+CD-NORTE,248,79,1.95,0.3185
+CD-SUDESTE,3449,686,1.18,0.1989
+CD-SUL,896,181,1.09,0.202
+DESCONHECIDO,149,42,1.39,0.2819
