@@ -66,6 +66,35 @@ para a quarentena (principalmente `quantidade_invalida`, `preco_invalido` e
 `data_pedido_invalida`). Os números da execução no Glue vão no print do
 `JobRunId` e na consulta 2 de `scripts/consultas_athena.sql`.
 
+**Execução local de validação** (mesmo script, PySpark 3.5 em Docker, sem o
+SDK do Glue):
+
+| Etapa | Linhas |
+|---|---|
+| raw | 10.000 |
+| duplicados removidos | 200 |
+| silver | 9.509 itens (6.927 pedidos, 01/01 a 31/12/2025) |
+| quarentena | 291 |
+
+Conferência: 9.509 + 291 = 9.800 = raw deduplicado.
+
+| Motivo de quarentena | Linhas |
+|---|---|
+| `quantidade_invalida` | 143 |
+| `preco_invalido` | 94 |
+| `data_pedido_invalida` | 47 |
+| `quantidade_invalida;preco_invalido` | 3 |
+| `quantidade_invalida;valor_total_irrecuperavel` | 2 |
+| `preco_invalido;valor_total_irrecuperavel` | 1 |
+| `data_pedido_invalida;preco_invalido` | 1 |
+
+Checagens da silver depois do ETL: 3 status, 8 categorias, 3 canais, 4
+transportadoras, 4 formas de pagamento, 11 UFs, 23 cidades, 5 CDs. Zero
+`marca`/`fornecedor` nulos e zero `atraso_dias` negativo. 147 `valor_total`
+recalculados e 55 notas inválidas anuladas. Cada SKU tem uma única
+marca/fornecedor. Itens cancelados ficam sem logística e sem nota. Nenhuma
+coluna de PII na silver nem na quarentena.
+
 ## Camada gold
 
 | Tabela | Pergunta de negócio |

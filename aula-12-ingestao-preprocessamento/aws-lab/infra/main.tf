@@ -104,7 +104,7 @@ resource "aws_glue_job" "etl" {
   command {
     name            = "glueetl"
     python_version  = "3"
-    script_location = local.script_s3
+    script_location = "s3://${var.bucket_nome}/scripts/etl_mercadofacil.py"
   }
 
   default_arguments = {
