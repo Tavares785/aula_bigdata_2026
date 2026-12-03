@@ -6,7 +6,7 @@
 
 ## Integrantes do Grupo
 
-- [SEU NOME COMPLETO] — RA 6325300
+- Gabriel Carneiro da Silva — RA 6325300
 
 ## Problema
 
