@@ -1,0 +1,7 @@
+# Aula 14 - Identidade AWS ativa (Learner Lab)
+# Comando: aws sts get-caller-identity
+{
+    "UserId": "AROATA3Z4WZSTMJLT4H5Z:user5367850=Emilly_Santos_de_Oliveira_",
+    "Account": "208024680037",
+    "Arn": "arn:aws:sts::208024680037:assumed-role/voclabs/user5367850=Emilly_Santos_de_Oliveira_"
+}
