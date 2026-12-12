@@ -65,10 +65,14 @@ def regions_above_threshold(spark, threshold):
     rows = spark.sql(
         f"""
         SELECT region
-        FROM sales
-        GROUP BY region
-        HAVING SUM(revenue) > {float(threshold)}
-        ORDER BY SUM(revenue) DESC
+        FROM (
+            SELECT region,
+                   SUM(revenue) AS total_revenue
+            FROM sales
+            GROUP BY region
+        )
+        WHERE total_revenue > {float(threshold)}
+        ORDER BY total_revenue DESC
         """
     ).collect()
     return [row["region"] for row in rows]
