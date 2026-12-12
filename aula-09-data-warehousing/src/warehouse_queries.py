@@ -20,7 +20,7 @@ def register_sales_table(spark, rows):
     """
     Ja implementado para voce: cria uma "tabela" (view temporaria)
     chamada "sales" a partir de uma lista de tuplas (region, product,
-    revenue), para que voce possa consultar com `spark.sql(...)` nas
+    revenue), para que voce possa consultar com `spark.sql(...)`) nas
     funcoes abaixo.
     """
     df = spark.createDataFrame(rows, ["region", "product", "revenue"])
@@ -29,43 +29,50 @@ def register_sales_table(spark, rows):
 
 
 def total_revenue_by_region(spark):
-    """
-    TODO 1:
-    Escreva e execute (via `spark.sql(...)`) uma query SQL sobre a
-    tabela "sales" que retorne o total de receita ("revenue") por
-    regiao ("region"), ORDENADO da maior para a menor receita.
-
-    Retorne o resultado como um dicionario {region: total_revenue}.
-
-    Dica: SELECT region, SUM(revenue) AS total_revenue FROM sales
-          GROUP BY region ORDER BY total_revenue DESC
-    """
-    raise NotImplementedError("TODO 1: implemente total_revenue_by_region")
+    """Receita total por regiao, ordenada da maior para a menor."""
+    rows = spark.sql(
+        """
+        SELECT region,
+               SUM(revenue) AS total_revenue
+        FROM sales
+        GROUP BY region
+        ORDER BY total_revenue DESC
+        """
+    ).collect()
+    return {row["region"]: row["total_revenue"] for row in rows}
 
 
 def top_n_products(spark, n):
-    """
-    TODO 2:
-    Escreva uma query SQL que retorne os `n` PRODUTOS com maior receita
-    total (somando "revenue" por "product"), ordenados do maior para o
-    menor. Retorne apenas os NOMES dos produtos, como uma lista de
-    strings (na ordem correta).
-
-    Dica: use LIMIT {n} na sua query (pode usar f-string para inserir o
-    valor de n).
-    """
-    raise NotImplementedError("TODO 2: implemente top_n_products")
+    """Nomes dos `n` produtos com maior receita total, do maior para o menor."""
+    rows = spark.sql(
+        f"""
+        SELECT product
+        FROM (
+            SELECT product,
+                   SUM(revenue) AS total_revenue
+            FROM sales
+            GROUP BY product
+            ORDER BY total_revenue DESC
+            LIMIT {int(n)}
+        )
+        """
+    ).collect()
+    return [row["product"] for row in rows]
 
 
 def regions_above_threshold(spark, threshold):
-    """
-    TODO 3:
-    Escreva uma query SQL que retorne as regioes cuja receita TOTAL
-    (soma de "revenue") seja MAIOR que `threshold`, ordenadas da maior
-    para a menor receita. Retorne apenas os NOMES das regioes, como uma
-    lista de strings.
-
-    Dica: use a clausula HAVING para filtrar depois do GROUP BY (WHERE
-    nao funciona sobre valores agregados).
-    """
-    raise NotImplementedError("TODO 3: implemente regions_above_threshold")
+    """Regioes com receita total maior que `threshold`, da maior para a menor."""
+    rows = spark.sql(
+        f"""
+        SELECT region
+        FROM (
+            SELECT region,
+                   SUM(revenue) AS total_revenue
+            FROM sales
+            GROUP BY region
+        )
+        WHERE total_revenue > {float(threshold)}
+        ORDER BY total_revenue DESC
+        """
+    ).collect()
+    return [row["region"] for row in rows]
