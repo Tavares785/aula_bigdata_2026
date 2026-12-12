@@ -1,0 +1,10 @@
+# Aula 14 - Views gold criadas no Athena (workgroup wg-aula14-4023575-emilly-0212,
+# banco mercadofacil_aula14). PREENCHER com a saida de uma consulta apos rodar os
+# CREATE VIEW de aws-lab/sql/02_views_prontas.sql e 03_views_atividade.sql:
+#   vw_vendas_mensal, vw_logistica_estado, vw_atraso_nota, vw_problemas_categoria,
+#   vw_serie_diaria, vw_kpis, vw_atraso_chuva, vw_feriados, vw_segmento_ticket
+# Comando sugerido no terminal (substitua QUERY_EXECUTION_ID pelo id impresso):
+#   aws athena start-query-execution --work-group wg-aula14-4023575-emilly-0212 \
+#     --query-execution-context Database=mercadofacil_aula14 \
+#     --query-string "SELECT * FROM vw_atraso_nota" --query QueryExecutionId --output text
+#   aws athena get-query-results --query-execution-id QUERY_EXECUTION_ID >> este_arquivo

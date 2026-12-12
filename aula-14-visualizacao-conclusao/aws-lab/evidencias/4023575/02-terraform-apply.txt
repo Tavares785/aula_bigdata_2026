@@ -1,0 +1,28 @@
+# Aula 14 - terraform apply concluido (captura do terminal da sessao)
+# Data: 2026-12-12 (sessao Learner Lab ativa; ver 01-identidade-aws.txt)
+
+Apply complete! Resources: 8 added, 0 changed, 0 destroyed.
+
+Outputs (terraform output):
+athena_workgroup = "wg-aula14-4023575-emilly-0212"
+bucket_nome = "aula14-4023575-emilly-0212"
+glue_database = "mercadofacil_aula14"
+superset_url = "http://3.91.6.45:8088"
+superset_usuario = "admin"
+
+# Recursos criados (terraform state list):
+data.aws_ssm_parameter.al2023
+data.aws_vpc.default
+aws_athena_workgroup.aula14
+aws_glue_catalog_database.mercadofacil
+aws_glue_catalog_table.chuva_diaria
+aws_glue_catalog_table.feriados
+aws_glue_catalog_table.pedidos
+aws_instance.superset[0]
+aws_security_group.superset[0]
+terraform_data.bucket
+
+# Bucket S3 criado via AWS CLI (terraform_data + local-exec) e dados enviados:
+#   s3://aula14-4023575-emilly-0212/silver/pedidos/pedidos_mercadofacil_tratado.csv
+#   s3://aula14-4023575-emilly-0212/apoio/chuva_diaria/chuva_diaria.csv
+#   s3://aula14-4023575-emilly-0212/apoio/feriados/feriados.csv
