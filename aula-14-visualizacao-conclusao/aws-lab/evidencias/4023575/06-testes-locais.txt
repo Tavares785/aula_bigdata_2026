@@ -1,0 +1,10 @@
+# Aula 14 - testes locais de regressao (mesma maquina da sessao AWS)
+# pytest dos labs do projeto, rodados nas branches de entrega (2026-12-12).
+
+aula-08-nlp           (branch aula-08-4023575):  15 passed
+aula-09-data-warehousing (branch aula-09-4023575, Docker lab-aula-09): 5 passed
+aula-12-ingestao      (branch aula-12-4023575):  11 passed
+  terraform fmt -check: OK; terraform validate: "Success! The configuration is valid."
+aula-14-visualizacao  (branch aula-14-4023575):  4 passed
+  (secoes do FINAL_REPORT.md preenchidas + checklist 4/4 marcado)
+aula-13-analise-modelos (branch aula-13-4023575): 4 passed (contexto do projeto)
